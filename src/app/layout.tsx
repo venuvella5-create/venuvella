@@ -1,5 +1,6 @@
 ﻿import type {
   Metadata,
+  Viewport,
 } from "next";
 
 import "./globals.css";
@@ -16,10 +17,21 @@ import {
   ScrollRecommendations,
 } from "@/components/recommendations/ScrollRecommendations";
 
+import {
+  RegisterServiceWorker,
+} from "@/components/pwa/RegisterServiceWorker";
+
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   "https://venuvella.vercel.app";
+
+
+export const viewport: Viewport = {
+  themeColor: "#070c29",
+  width: "device-width",
+  initialScale: 1,
+};
 
 
 export const metadata: Metadata = {
@@ -41,6 +53,12 @@ export const metadata: Metadata = {
 
   applicationName:
     "Venuvella",
+
+  appleWebApp: {
+    capable: true,
+    title: "Venuvella",
+    statusBarStyle: "default",
+  },
 
   category:
     "lifestyle",
@@ -232,6 +250,8 @@ export default function RootLayout({
         <Footer />
 
         <ScrollRecommendations />
+
+        <RegisterServiceWorker />
       </body>
     </html>
   );

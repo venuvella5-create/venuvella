@@ -7,6 +7,7 @@ import {
 import {
   NewsletterForm,
 } from "@/components/newsletter/NewsletterForm";
+import { InstallButton } from "@/components/pwa/InstallButton";
 
 
 const discoveryLinks = [
@@ -347,7 +348,9 @@ export function Footer() {
           </span>
 
 
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+
+            <InstallButton />
 
             <Link
               href="/privacy"
