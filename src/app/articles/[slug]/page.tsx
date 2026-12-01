@@ -21,7 +21,6 @@ import {
 
 import {
   getArticleBySlug,
-  getPublishedArticleSlugs,
 } from "@/lib/content/articles";
 
 const getCachedArticleBySlug =
@@ -42,16 +41,11 @@ export const revalidate =
   300;
 
 
-export async function generateStaticParams() {
-  const slugs =
-    await getPublishedArticleSlugs();
-
-
-  return slugs.map(
-    (slug) => ({
-      slug,
-    })
-  );
+// Build no articles up front: each article page is created the first time
+// someone opens it, then served from the cache and refreshed every few
+// minutes. This keeps builds fast and stops them hammering the database.
+export function generateStaticParams() {
+  return [];
 }
 
 
@@ -932,7 +926,7 @@ export default async function ArticlePage({
 
         {/* Reading layout */}
 
-        <div className="container-shell mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[220px_minmax(0,760px)_1fr] lg:items-start">
+        <div className="container-shell mt-10 grid gap-12 [container-type:inline-size] lg:mt-14 lg:grid-cols-[220px_minmax(0,760px)_1fr] lg:items-start">
 
           {/* Reading rail */}
 
@@ -1065,7 +1059,11 @@ export default async function ArticlePage({
                     return (
                       <section
                         key={block.id}
-                        className="my-10 border-y border-[var(--line)] py-7"
+                        className={
+                          runProducts.length > 2
+                            ? "my-10 overflow-x-clip border-y border-[var(--line)] py-7 lg:relative lg:z-10 lg:-ml-[268px] lg:w-[100cqw] lg:bg-[var(--paper)]"
+                            : "my-10 overflow-x-clip border-y border-[var(--line)] py-7"
+                        }
                       >
                         <div className="mb-5">
                           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
@@ -1079,8 +1077,10 @@ export default async function ArticlePage({
                         <div
                           className={
                             runProducts.length === 1
-                              ? "max-w-xs"
-                              : "grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3"
+                              ? "w-1/2 max-w-[11rem]"
+                              : runProducts.length === 2
+                                ? "grid grid-cols-2 gap-3 sm:max-w-md sm:gap-4"
+                                : "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
                           }
                         >
                           {runProducts.map((product, runIndex) => (
@@ -1167,7 +1167,11 @@ export default async function ArticlePage({
                         key={
                           block.id
                         }
-                        className="my-16 border-y border-[var(--line)] py-9"
+                        className={
+                          gridProducts.length > 2
+                            ? "my-16 overflow-x-clip border-y border-[var(--line)] py-9 lg:relative lg:z-10 lg:-ml-[268px] lg:w-[100cqw] lg:bg-[var(--paper)]"
+                            : "my-16 overflow-x-clip border-y border-[var(--line)] py-9"
+                        }
                       >
 
                         <div className="mb-8">
@@ -1189,7 +1193,7 @@ export default async function ArticlePage({
                         </div>
 
 
-                        <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
 
                           {gridProducts.map(
                             (product, gridIndex) => (

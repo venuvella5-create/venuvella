@@ -16,6 +16,8 @@ import {
   Logo,
 } from "./Logo";
 
+import { InstallButton } from "@/components/pwa/InstallButton";
+
 
 type NavItem = {
   label: string;
@@ -132,6 +134,8 @@ export function Header() {
 
 
         <div className="flex items-center gap-2">
+
+          <InstallButton variant="header" />
 
           <Link
             href="/search"
