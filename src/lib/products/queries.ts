@@ -187,7 +187,7 @@ export async function getRelatedProducts(
       updatedAt: "desc",
     },
 
-    take: 4,
+    take: 6,
 
   });
 
