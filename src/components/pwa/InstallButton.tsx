@@ -92,7 +92,7 @@ export function InstallButton({
         aria-label="Install the Venuvella app"
         className={
           isHeader
-            ? "inline-flex size-10 items-center justify-center gap-2 rounded-full bg-[#d92d20] text-[11px] font-semibold uppercase tracking-[0.11em] text-white shadow-sm transition hover:bg-[#b42318] sm:size-auto sm:min-h-[42px] sm:px-5"
+            ? "inline-flex size-10 items-center justify-center gap-2 rounded-full bg-[#d92d20] text-[11px] font-semibold uppercase tracking-[0.11em] text-white shadow-sm transition hover:bg-[#b42318] sm:max-xl:size-auto sm:max-xl:min-h-[42px] sm:max-xl:px-5 2xl:size-auto 2xl:min-h-[42px] 2xl:px-5"
             : "rounded-full border border-[var(--ink)] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.13em] transition hover:bg-[var(--ink)] hover:text-white"
         }
       >
@@ -100,7 +100,13 @@ export function InstallButton({
           <Download aria-hidden="true" size={16} strokeWidth={2} />
         )}
 
-        <span className={isHeader ? "hidden sm:inline" : undefined}>
+        <span
+          className={
+            isHeader
+              ? "hidden whitespace-nowrap sm:max-xl:inline 2xl:inline"
+              : undefined
+          }
+        >
           Install app
         </span>
       </button>

@@ -70,7 +70,7 @@ export function Header() {
       <div className="brand-rule" aria-hidden="true" />
 
 
-      <div className="container-shell flex h-[76px] items-center justify-between gap-5">
+      <div className="mx-auto flex h-[76px] w-[min(100%_-_28px,1320px)] items-center justify-between gap-4 sm:w-[min(100%_-_40px,1320px)]">
 
         <Link
           href="/"
@@ -85,7 +85,7 @@ export function Header() {
 
 
         <nav
-          className="hidden items-center gap-5 xl:flex"
+          className="hidden items-center gap-4 xl:flex"
           aria-label="Primary navigation"
         >
 
@@ -98,7 +98,7 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
-                    className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.11em] text-[var(--muted)] transition hover:text-[var(--ink)]"
+                    className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.09em] text-[var(--muted)] transition hover:text-[var(--ink)]"
                   >
                     {item.label}
                   </Link>
@@ -110,7 +110,7 @@ export function Header() {
                           <Link
                             key={child.href}
                             href={child.href}
-                            className="block rounded-lg px-4 py-3 text-xs font-medium uppercase tracking-[0.11em] text-[var(--muted)] transition hover:bg-[var(--warm)] hover:text-[var(--ink)]"
+                            className="block rounded-lg px-4 py-3 text-xs font-medium uppercase tracking-[0.09em] text-[var(--muted)] transition hover:bg-[var(--warm)] hover:text-[var(--ink)]"
                           >
                             {child.label}
                           </Link>
@@ -123,7 +123,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.11em] text-[var(--muted)] transition hover:text-[var(--ink)]"
+                  className="whitespace-nowrap text-xs font-medium uppercase tracking-[0.09em] text-[var(--muted)] transition hover:text-[var(--ink)]"
                 >
                   {item.label}
                 </Link>
@@ -140,7 +140,7 @@ export function Header() {
           <Link
             href="/search"
             aria-label="Search Venuvella"
-            className="hidden min-h-[42px] items-center gap-2 rounded-full border border-[var(--line)] px-4 text-xs font-semibold uppercase tracking-[0.11em] transition hover:border-[var(--ink)] hover:bg-[var(--warm)] md:inline-flex"
+            className="hidden min-h-[42px] items-center justify-center gap-2 rounded-full border border-[var(--line)] px-4 text-xs font-semibold uppercase tracking-[0.11em] transition hover:border-[var(--ink)] hover:bg-[var(--warm)] md:inline-flex xl:max-2xl:size-[42px] xl:max-2xl:px-0"
           >
 
             <Search
@@ -153,7 +153,7 @@ export function Header() {
               }
             />
 
-            <span>
+            <span className="xl:max-2xl:hidden">
               Search
             </span>
 
