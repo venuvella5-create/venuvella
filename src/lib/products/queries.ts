@@ -150,45 +150,40 @@ export async function getProductBySlug(
 export async function getRelatedProducts(
   productId: string,
   categoryId: string
-): Promise<ProductListItem[]> {
-
+) {
+  // Only the fields a product card needs: this keeps the product page fast
+  // (fewer database round trips than loading every relation).
   return prisma.product.findMany({
-
     where: {
       categoryId,
-
       NOT: {
         id: productId,
       },
-
       status: "PUBLISHED",
     },
-
-    include: {
-      brand: true,
-
-      category: true,
-
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      editorialSummary: true,
+      brand: {
+        select: {
+          name: true,
+        },
+      },
       images: {
         orderBy: {
           position: "asc",
         },
-      },
-
-      providerProducts: {
-        include: {
-          provider: true,
+        take: 1,
+        select: {
+          url: true,
         },
       },
-
     },
-
     orderBy: {
       updatedAt: "desc",
     },
-
     take: 6,
-
   });
-
 }
