@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Sparkles, Star } from "lucide-react";
 
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
@@ -204,6 +204,30 @@ export default async function HomePage() {
               Thoughtful recommendations for beauty, home, fitness and style —
               edited for everyday life.
             </p>
+            <div className="mt-6 flex items-center gap-3">
+              <span
+                role="img"
+                aria-label="Five stars"
+                className="flex gap-0.5 text-[var(--amber)]"
+              >
+                {[0, 1, 2, 3, 4].map((star) => (
+                  <Star
+                    key={star}
+                    size={17}
+                    fill="currentColor"
+                    strokeWidth={0}
+                    aria-hidden="true"
+                  />
+                ))}
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--ink)]">
+                Top-rated picks, handpicked for you
+              </span>
+            </div>
+            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--muted)]">
+              We search for the best-rated products across beauty, home,
+              fitness and style, then recommend only the ones worth having.
+            </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -353,7 +377,7 @@ export default async function HomePage() {
             href="/deals"
           />
 
-          <div className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
             {shopProducts.map((product) => (
               <ProductCard key={product.slug} {...product} />
             ))}
