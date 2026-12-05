@@ -336,7 +336,7 @@ export default async function ProductDetailPage({
 
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL ??
-    "https://venuvella.vercel.app";
+    "https://venuvella.com";
 
 
   const productUrl =
