@@ -3,6 +3,7 @@
 } from "next";
 
 import Link from "next/link";
+import { MeetVee } from "@/components/vee/MeetVee";
 
 
 export const metadata: Metadata = {
@@ -98,6 +99,8 @@ export default function AboutPage() {
         </div>
 
       </section>
+
+      <MeetVee />
 
 
       <section className="container-shell py-16 sm:py-20">

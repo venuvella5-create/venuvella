@@ -14,6 +14,8 @@ import {
   ProductCard,
 } from "@/components/editorial/ProductCard";
 import { Reveal } from "@/components/effects/Reveal";
+import { VeeAvatar } from "@/components/vee/VeeAvatar";
+import { VeeSays } from "@/components/vee/VeeSays";
 
 import {
   ArticleViewTracker,
@@ -1065,13 +1067,16 @@ export default async function ArticlePage({
                             : "my-10 overflow-x-clip border-y border-[var(--line)] py-7"
                         }
                       >
-                        <div className="mb-5">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                            Venuvella {runProducts.length > 1 ? "picks" : "pick"}
-                          </p>
-                          <h2 className="display-serif mt-2 text-2xl leading-tight">
-                            From this story
-                          </h2>
+                        <div className="mb-5 flex items-center gap-3">
+                          <VeeAvatar size={44} />
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                              Handpicked by Vee
+                            </p>
+                            <h2 className="display-serif mt-1 text-2xl leading-tight">
+                              From this story
+                            </h2>
+                          </div>
                         </div>
 
                         <div
@@ -1175,9 +1180,9 @@ export default async function ArticlePage({
                       >
 
                         <div className="mb-8">
-
+                          <VeeAvatar size={44} className="mb-3" />
                           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-                            Venuvella picks
+                            Handpicked by Vee
                           </p>
 
 
@@ -1427,6 +1432,8 @@ export default async function ArticlePage({
 
             </div>
 
+
+            <VeeSays />
 
             {relatedArticles.length >
               0 && (

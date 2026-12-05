@@ -14,8 +14,8 @@ import {
 } from "@/components/layout/Header";
 
 import {
-  ScrollRecommendations,
-} from "@/components/recommendations/ScrollRecommendations";
+  VeeAssistant,
+} from "@/components/vee/VeeAssistant";
 
 import {
   RegisterServiceWorker,
@@ -249,7 +249,7 @@ export default function RootLayout({
 
         <Footer />
 
-        <ScrollRecommendations />
+        <VeeAssistant />
 
         <RegisterServiceWorker />
       </body>
