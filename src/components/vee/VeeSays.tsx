@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { SocialLinks } from "@/components/social/SocialLinks";
+
 /** Closing note from Vee at the end of an article. */
 export function VeeSays() {
   return (
@@ -22,6 +24,13 @@ export function VeeSays() {
           >
             Get Vee&apos;s latest picks
           </Link>
+
+          <div className="mt-6 flex items-center gap-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              Follow us
+            </span>
+            <SocialLinks variant="icons" />
+          </div>
 
           <p className="mt-5 text-xs leading-5 text-[var(--muted)]">
             Vee is Venuvella&apos;s virtual guide (AI-generated).

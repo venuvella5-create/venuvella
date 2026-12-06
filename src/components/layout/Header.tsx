@@ -17,6 +17,7 @@ import {
 } from "./Logo";
 
 import { InstallButton } from "@/components/pwa/InstallButton";
+import { SocialLinks } from "@/components/social/SocialLinks";
 
 
 type NavItem = {
@@ -344,6 +345,12 @@ export function Header() {
 
             </div>
 
+          <div className="mt-6 flex items-center gap-4 border-t border-[var(--line)] pt-5">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[var(--accent)]">
+                Follow along
+              </span>
+              <SocialLinks variant="icons" />
+            </div>
           </nav>
 
         </div>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "@/components/effects/Reveal";
+import { SocialLinks } from "@/components/social/SocialLinks";
 
 /** "Meet Vee" band for the home page and the About page. */
 export function MeetVee() {
@@ -37,6 +38,13 @@ export function MeetVee() {
             >
               Read the latest
             </Link>
+          </div>
+
+          <div className="mt-7 flex items-center gap-4">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[var(--accent)]">
+              Follow along
+            </span>
+            <SocialLinks variant="icons" />
           </div>
 
           <p className="mt-6 max-w-xl text-xs leading-5 text-[var(--muted)]">

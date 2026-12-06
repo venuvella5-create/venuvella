@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowRight, Check, Sparkles, Star } from "lucide-react";
 
@@ -11,6 +11,7 @@ import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import { getPublishedArticles } from "@/lib/content/articles";
 import { getPublishedProducts } from "@/lib/content/products";
 import { sequential } from "@/lib/db/sequential";
+import { MeetVee } from "@/components/vee/MeetVee";
 
 export const revalidate = 300;
 
@@ -291,6 +292,8 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      <MeetVee />
 
       <section className="bg-[#efeee9] py-16 sm:py-20">
         <div className="container-shell">

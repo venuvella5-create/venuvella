@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 
 export function CategoryCard({ title, description, image, subcategories }: { title: string; description: string; image: string; subcategories: string[] }) {

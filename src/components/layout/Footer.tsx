@@ -7,6 +7,7 @@ import {
 import {
   NewsletterForm,
 } from "@/components/newsletter/NewsletterForm";
+import { SocialLinks } from "@/components/social/SocialLinks";
 
 
 const discoveryLinks = [
@@ -176,8 +177,12 @@ export function Footer() {
             across beauty, home, fitness
             and style.
           </p>
-
-
+          <div className="mt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[var(--accent)]">
+              Follow along
+            </p>
+            <SocialLinks className="mt-3" />
+          </div>
           <div className="mt-8 max-w-md">
 
             <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[var(--accent)]">

@@ -5,6 +5,8 @@
 
 import "./globals.css";
 
+import { SOCIAL_LINKS } from "@/lib/social";
+
 import {
   Footer,
 } from "@/components/layout/Footer";
@@ -176,6 +178,10 @@ const organizationStructuredData = {
       "/logo-profile.png",
       siteUrl
     ).toString(),
+
+  sameAs: SOCIAL_LINKS.map(
+    (link) => link.href
+  ),
 };
 
 

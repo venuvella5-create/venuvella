@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { X } from "lucide-react";
 
+import { SocialLinks } from "@/components/social/SocialLinks";
 import { VeeAvatar } from "@/components/vee/VeeAvatar";
 
 type Item = {
@@ -240,6 +241,13 @@ export function VeeAssistant() {
               <Recommendations items={items} />
             </div>
           )}
+
+          <div className="mt-4 flex items-center gap-3 border-t border-[var(--line)] pt-4">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              Follow us
+            </span>
+            <SocialLinks variant="icons" />
+          </div>
 
           <p className="mt-4 text-[11px] leading-4 text-[var(--muted)]">
             Vee is a virtual guide (AI-generated) and can&apos;t chat yet. Some
