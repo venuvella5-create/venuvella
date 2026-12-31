@@ -9,7 +9,7 @@ import { ProductCard } from "@/components/editorial/ProductCard";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 
 import { getPublishedArticles } from "@/lib/content/articles";
-import { getPublishedProducts } from "@/lib/content/products";
+import { getFeaturedProducts } from "@/lib/content/products";
 import { sequential } from "@/lib/db/sequential";
 import { MeetVee } from "@/components/vee/MeetVee";
 
@@ -126,35 +126,35 @@ const fallbackProducts = [
 
 const guides = [
   {
-    title: "Best Air Fryers for Small Kitchens",
-    description: "What to consider when counter space is limited.",
-    image:
-      "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=1000&q=85",
+    title: "Kitchen Staples That Earn Their Counter Space",
+    description: "A multi-cooker, a cast iron skillet and other classics worth the room.",
+    image: "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=1000&q=85",
+    href: "/articles/kitchen-staples-that-earn-their-counter-space",
   },
   {
-    title: "Best Walking Shoes for Everyday Wear",
-    description: "Features that matter when comfort is the priority.",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85",
+    title: "Comfortable Walking Shoes for Every Kind of Walker",
+    description: "Cushioned, supportive or budget-friendly: which one suits you.",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85",
+    href: "/articles/comfortable-walking-shoes-for-every-kind-of-walker",
   },
   {
-    title: "Best Makeup Organizers",
-    description: "Simple storage ideas for a calmer beauty space.",
-    image:
-      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85",
+    title: "A Minimal Skincare Routine: Four Staples",
+    description: "Cleanser, serum, moisturizer and sunscreen, kept simple.",
+    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85",
+    href: "/articles/minimal-skincare-routine-four-staples",
   },
 ];
 
 const radarItems = [
-  { number: "01", title: "7 Ways to Refresh Your Bedroom" },
-  { number: "02", title: "The Beauty Tools We’re Watching" },
-  { number: "03", title: "Build a Better Home Workout Space" },
+  { number: "01", title: "How to Make Your Bedroom Feel Calmer", href: "/articles/make-your-bedroom-feel-calmer" },
+  { number: "02", title: "Hair Tools Worth Having", href: "/articles/hair-tools-worth-having" },
+  { number: "03", title: "Build a Better Home Workout Space", href: "/articles/build-a-better-home-workout-space" },
 ];
 
 export default async function HomePage() {
   const [dbArticles, dbProducts] = await sequential([
     getPublishedArticles(6),
-    getPublishedProducts(4),
+    getFeaturedProducts(8),
   ]);
 
   const latestArticles = dbArticles.length
@@ -554,14 +554,16 @@ function Guide({
   title,
   description,
   image,
+  href,
 }: {
   title: string;
   description: string;
   image: string;
+  href: string;
 }) {
   return (
     <Link
-      href="/guides"
+      href={href}
       className="group grid grid-cols-[110px_1fr] gap-4 border-t border-[var(--line)] pt-4 sm:block"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--warm)]">
@@ -576,7 +578,7 @@ function Guide({
 
       <div className="pt-1 sm:pt-4">
         <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-          Buying guide
+          Guide
         </p>
 
         <h3 className="display-serif mt-1 text-xl leading-tight sm:text-2xl">
@@ -614,10 +616,18 @@ function Season({ image, title }: { image: string; title: string }) {
   );
 }
 
-function Radar({ number, title }: { number: string; title: string }) {
+function Radar({
+  number,
+  title,
+  href,
+}: {
+  number: string;
+  title: string;
+  href: string;
+}) {
   return (
     <Link
-      href="/articles"
+      href={href}
       className="group border-t border-[var(--line)] py-5 transition hover:border-[var(--ink)]"
     >
       <span className="text-[10px] font-semibold tracking-[0.15em] text-[var(--accent)]">

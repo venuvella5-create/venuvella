@@ -194,6 +194,7 @@ model Product {
   brandId                 String?
   categoryId              String
   status                  ProductStatus               @default(DISCOVERED)
+  featured                Boolean                     @default(false)
   createdAt               DateTime                    @default(now())
   updatedAt               DateTime                    @updatedAt
   clicks                  AffiliateClick[]

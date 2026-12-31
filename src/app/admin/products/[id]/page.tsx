@@ -16,6 +16,7 @@ import {
 import {
   deleteProviderMapping,
   setProductStatus,
+  setProductFeatured,
   addProductImage,
   removeProductImage,
 } from "@/app/admin/products/actions";
@@ -510,6 +511,35 @@ export default async function AdminProductPage({
               </form>
             )}
           </div>
+        </div>
+
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--line)] bg-white p-5">
+          <div>
+            <p className="admin-eyebrow">Home page</p>
+            <p className="mt-1 text-sm font-semibold">
+              {product.featured
+                ? "Featured: shown in “Shop the edit” on the home page"
+                : "Not featured on the home page"}
+            </p>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Feature your best 4 to 8 products. Only published products show.
+            </p>
+          </div>
+
+          <form action={setProductFeatured}>
+            <input type="hidden" name="productId" value={product.id} />
+            <input
+              type="hidden"
+              name="featured"
+              value={product.featured ? "false" : "true"}
+            />
+            <button
+              type="submit"
+              className={product.featured ? "admin-secondary" : "admin-primary"}
+            >
+              {product.featured ? "Remove from home page" : "Feature on home page"}
+            </button>
+          </form>
         </div>
 
         <section className="mb-6 rounded-2xl border border-[var(--line)] bg-white p-5">

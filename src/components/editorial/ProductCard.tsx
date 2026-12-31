@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { ArrowRight } from "lucide-react";
 
+import { shortProductName } from "@/lib/products/names";
+
 /**
  * Compact product card, built to sit 2 across on phones and 5 to 6 across on
  * a laptop (like a shop listing). It shows the brand, a two-line title and a
@@ -31,7 +33,7 @@ export function ProductCard({
         <div className="relative aspect-square overflow-hidden bg-[var(--surface)]">
           <Image
             src={image}
-            alt={name}
+            alt={shortProductName(name)}
             fill
             sizes="(max-width: 640px) 46vw, (max-width: 1024px) 24vw, 190px"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -44,7 +46,7 @@ export function ProductCard({
           </p>
 
           <h3 className="mt-1.5 line-clamp-2 min-h-[2.7em] text-[13px] font-medium leading-[1.35] tracking-tight">
-            {name}
+            {shortProductName(name)}
           </h3>
 
           <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[10px] font-semibold uppercase tracking-[0.12em]">

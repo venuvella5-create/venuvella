@@ -226,6 +226,17 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
+        {/* Google AdSense: site verification and ad code */}
+        <meta
+          name="google-adsense-account"
+          content="ca-pub-7399782297718587"
+        />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7399782297718587"
+          crossOrigin="anonymous"
+        />
+
         <script
           type="text/javascript"
           dangerouslySetInnerHTML={{

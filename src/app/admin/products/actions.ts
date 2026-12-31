@@ -946,3 +946,27 @@ export async function removeProductImage(formData: FormData) {
   revalidatePath("/products");
   revalidatePath("/");
 }
+
+
+/**
+ * Show (or stop showing) a product in the home page "Shop the edit" shelf.
+ */
+export async function setProductFeatured(formData: FormData) {
+  await requireRole(["ADMIN", "EDITOR"]);
+
+  const productId = String(formData.get("productId") ?? "").trim();
+  const featured = String(formData.get("featured") ?? "") === "true";
+
+  if (!productId) {
+    return;
+  }
+
+  const product = await prisma.product.update({
+    where: { id: productId },
+    data: { featured },
+    select: { id: true },
+  });
+
+  revalidatePath("/");
+  revalidatePath(`/admin/products/${product.id}`);
+}

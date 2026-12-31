@@ -16,6 +16,7 @@ import {
 import { Reveal } from "@/components/effects/Reveal";
 import { VeeAvatar } from "@/components/vee/VeeAvatar";
 import { VeeSays } from "@/components/vee/VeeSays";
+import { AffiliateNotice } from "@/components/editorial/AffiliateNotice";
 
 import {
   ArticleViewTracker,
@@ -768,6 +769,11 @@ export default async function ArticlePage({
   ];
 
 
+  const hasAffiliateLinks = article.blocks.some(
+    (block) =>
+      block.type === "PRODUCT" || block.type === "PRODUCT_GRID"
+  );
+
   return (
     <main className="pb-20 sm:pb-28">
 
@@ -1002,7 +1008,9 @@ export default async function ArticlePage({
 
             <div>
 
-              {article.blocks.map(
+              {hasAffiliateLinks && <AffiliateNotice />}
+
+                {article.blocks.map(
                 (
                   block,
                   blockIndex
